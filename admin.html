@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080809">
+<title>RAI | لوحة التحكم</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin">
+<header class="admin-top"><a class="brand" href="index.html"><span class="brand-mark">R</span><span><b>RAI</b><small>لوحة التحكم</small></span></a><div class="admin-top-actions"><a class="btn btn-outline small" href="index.html">عرض المتجر ↗</a><button class="icon-btn" id="adminMenu">☰</button></div></header>
+<div class="admin-layout">
+<aside class="admin-side" id="adminSide">
+  <div class="admin-profile"><div class="avatar">R</div><div><b>مدير المتجر</b><small>إدارة متجر RAI</small></div></div>
+  <button class="side-link active" data-tab="dashboard">▦ الرئيسية</button>
+  <button class="side-link" data-tab="orders">▤ الطلبات <i id="newOrderCount">0</i></button>
+  <button class="side-link" data-tab="products">◇ المنتجات</button>
+  <button class="side-link" data-tab="categories">▧ الأقسام</button>
+  <button class="side-link" data-tab="settings">⚙ الإعدادات</button>
+  <a class="side-link" href="index.html">↗ العودة إلى المتجر</a>
+</aside>
+<main class="admin-content">
+  <div class="admin-heading"><div><span class="eyebrow">مساحة الإدارة</span><h1 id="adminTitle">الرئيسية</h1></div><span class="admin-date" id="adminDate"></span></div>
+  <section class="admin-panel active" id="tab-dashboard">
+    <div class="stats-grid">
+      <article class="stat-card"><small>إجمالي المبيعات</small><strong id="statSales">0 ر.س</strong><span>حسب الطلبات المسجلة</span></article>
+      <article class="stat-card"><small>إجمالي الطلبات</small><strong id="statOrders">0</strong><span>جميع الحالات</span></article>
+      <article class="stat-card"><small>المنتجات</small><strong id="statProducts">0</strong><span>في كتالوج المتجر</span></article>
+      <article class="stat-card"><small>الأقسام</small><strong id="statCategories">0</strong><span>أقسام مضافة</span></article>
+    </div>
+    <div class="panel-card"><div class="panel-title"><h2>أحدث الطلبات</h2><button class="text-btn" data-goto="orders">عرض الطلبات ←</button></div><div id="latestOrders" class="table-wrap"></div></div>
+    <div class="notice"><b>معلومة مهمة حول الاستضافة</b><p>هذه النسخة تحفظ البيانات في المتصفح. ستظهر بيانات المتجر ولوحة التحكم على الجهاز والمتصفح نفسيهما فقط، ولا تنتقل تلقائياً إلى هواتف العملاء أو أجهزة أخرى عبر GitHub Pages.</p></div>
+  </section>
+  <section class="admin-panel" id="tab-orders">
+    <div class="panel-card"><div class="panel-title"><h2>إدارة الطلبات</h2><button class="btn btn-outline small" id="exportOrders">تصدير CSV</button></div><div id="ordersTable" class="table-wrap"></div></div>
+  </section>
+  <section class="admin-panel" id="tab-products">
+    <div class="panel-card"><div class="panel-title"><div><h2>إدارة المنتجات</h2><p class="muted">أضف منتجاتك وعدّل بياناتها وصورها.</p></div><button class="btn btn-red small" id="addProductBtn">＋ إضافة منتج</button></div><div id="adminProducts" class="table-wrap"></div></div>
+  </section>
+  <section class="admin-panel" id="tab-categories">
+    <div class="panel-card"><div class="panel-title"><div><h2>إدارة الأقسام</h2><p class="muted">الأقسام التي تضيفها ستظهر في واجهة المتجر.</p></div><button class="btn btn-red small" id="addCategoryBtn">＋ إضافة قسم</button></div><div id="adminCategories" class="category-admin-grid"></div></div>
+  </section>
+  <section class="admin-panel" id="tab-settings">
+    <div class="panel-card"><h2>إعدادات المتجر</h2><form id="settingsForm" class="form-grid"><label>اسم المتجر<input name="storeName" value="RAI | متجر راي"></label><label>رقم واتساب<input name="whatsapp" placeholder="9665XXXXXXXX" inputmode="tel"></label><label>رسوم التوصيل (ر.س)<input name="shipping" type="number" min="0" step="0.01" value="0"></label><label>رسالة أسفل المتجر<input name="footerText" value="جميع الحقوق محفوظة"></label><button class="btn btn-red" type="submit">حفظ الإعدادات</button></form></div>
+    <div class="notice"><b>الدفع</b><p>الدفع عند الاستلام فقط. لا توجد بوابة دفع إلكتروني في هذه النسخة.</p></div>
+  </section>
+</main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop"><section class="modal" id="modalContent"></section></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
